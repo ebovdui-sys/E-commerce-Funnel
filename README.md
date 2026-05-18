@@ -1,8 +1,8 @@
 # E-commerce-Funnel
-Create a dashboard for analyzing conversions in an online store for managers in the marketing department. The data for this can be taken in the public GA4 dataset in BigQuery:
+In Tableau Public create an interactive dashboard for analyzing conversions in an online store for managers in the marketing department. The data for this can be taken in the public GA4 dataset in BigQuery:
 https://console.cloud.google.com/bigquery?ws=!1m4!1m3!3m2!1sbigquery-public-data!2sga4_obfuscated_sample_ecommerce
 
-An interactive dashboard should display information about online store conversions so that:
+Adashboard should display information about online store conversions so that:
 1. Users can quickly view key store metrics and conversions (overall and in key segments)
 2. Users can independently research conversions and determine how conversions vary depending on visitor groups and traffic sources.
 
