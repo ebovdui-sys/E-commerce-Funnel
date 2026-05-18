@@ -1,0 +1,35 @@
+--Temporary table 'session_info' that contains all information about user's session
+with session_info as(
+SELECT
+  user_pseudo_id, 
+  ep.value.int_value as session_id,
+  concat(user_pseudo_id, CAST(ep.value.int_value AS STRING)) as user_session_id,
+  regexp_extract((select value.string_value from dataset.event_params where key = 'page_location'), r'(?:https:\/\/)?[^\/]+\/(.*)') AS landing_page_location,
+  traffic_source.source AS source,
+  traffic_source.medium AS medium,
+  traffic_source.name AS campaign_name,
+  device.category AS device_category,
+  device.language AS device_language,
+  device.operating_system AS device_operating_system
+FROM `bigquery-public-data.ga4_obfuscated_sample_ecommerce.events_*` as dataset,
+UNNEST(event_params) AS ep
+where ep.key='ga_session_id' and event_name='session_start'
+),
+--Temporary table 'events' that contains all information about user's events 
+events as (
+  SELECT 
+   event_name,
+   TIMESTAMP_MICROS(event_timestamp) AS event_time,   
+   concat(user_pseudo_id, CAST(ep.value.int_value AS STRING)) as user_session_id,
+FROM `bigquery-public-data.ga4_obfuscated_sample_ecommerce.events_*`, 
+      UNNEST(event_params) AS ep 
+WHERE ep.key = 'ga_session_id' and 
+      event_name IN (
+      'session_start', 'view_item', 'add_to_cart', 
+      'begin_checkout', 'add_shipping_info', 'add_payment_info', 'purchase')
+)
+--Generating all information from both tables 'session_info' and 'events' to one
+select ev.event_name, ev.event_time, si.*
+from session_info as si
+left join events as ev
+  on si.user_session_id=ev.user_session_id;
