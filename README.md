@@ -1,18 +1,38 @@
-# E-commerce-Funnel
-In Tableau Public create an interactive dashboard for analyzing conversions in an online store for managers in the marketing department. The data for this can be taken in the public GA4 dataset in BigQuery:
+# E-commerce Business Analysis
+
+## Project Overview
+In Tableau Public create an interactive dashboard for analyzing conversions in an online store for managers in the marketing department.
+
+A dashboard should display information about online store conversions so that:
+1. Users can quickly view key store metrics and conversions (overall and in key segments)
+2. Users can independently research conversions and determine how conversions vary depending on visitor groups and traffic sources, etc.
+
+## Tech Stack
+* **SQL:** Data extraction, joining multiple sources, and pre-processing the public GA4 dataset in BigQuery.
+* **Tableau** Interactive dashboard for business the marketing department.
+
+The data is taken in the public GA4 dataset in BigQuery:
 https://console.cloud.google.com/bigquery?ws=!1m4!1m3!3m2!1sbigquery-public-data!2sga4_obfuscated_sample_ecommerce
 
-Adashboard should display information about online store conversions so that:
-1. Users can quickly view key store metrics and conversions (overall and in key segments)
-2. Users can independently research conversions and determine how conversions vary depending on visitor groups and traffic sources.
+## Visualizations
+* [Tableau Dashboard](https://public.tableau.com/views/Project_1Ecommerce_funnel/Dashboard2?publish=yes)
 
-Technical requirements:
-1. Prepare data from the public GA4 dataset in BigQuery by creating a query using SQL.
-2. Create an interactive dashboard in Tableau Public that helps a new user quickly and independently explore key store metrics based on visitor actions and traffic sources.
-The file 'SQL_Query.txt' includes the SQL query to analyze the data.
+## Key Insights
+* **Total session starts**: 354,857
+* **Purchases completed**: 4,745 
+* Only 21% of visitors proceed from session start to viewing a product. Nearly 79% of users leave before interacting with a product page.
+* The conversion rates across devices are very similar. However, desktop traffic remains important.
+* The core audience is English-speaking, international audiences exist but are secondary.
 
-Results are in the files 'SQL_Query.txt' and 'Project_1 Ecommerce_funnel.twbx' of the repository or here:
-1. SQL query: 
-https://console.cloud.google.com/bigquery?sq=170675811812:3347fc33622047558975254480a3824a
-2. Dashboard in Tableau Public: 
-https://public.tableau.com/views/Project_1Ecommerce_funnel/Dashboard2
+## Conclusions
+* Most users leave before viewing products.
+* Most users who browse productsleave before adding them to the cart.
+* Traffic quality is likely bringing low-intent users.
+* Landing page optimization should be prioritized
+* Mobile users often convert less.
+
+## Recommendations
+* Improve the product relevance, catalog navigation, and site performance.
+* Landing page optimization: hero section, product recommendations, category clarity, search functionality.
+* Simplify the cart and checkout flow: trust concerns, missing payment options, too many form fields.
+* Optimize mobile experience: speed, responsive design, easy forms.
